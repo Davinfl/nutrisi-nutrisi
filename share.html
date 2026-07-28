@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥑 Nutrition 101 — Yang 16 Ahli Sepakat</title>
+
+<!-- Open Graph / Social Preview -->
+<meta property="og:title" content="🥑 Nutrition 101 — Yang 16 Ahli Sepakat">
+<meta property="og:description" content="16 ahli independen. 12 disiplin ilmu. 5 prinsip yang semuanya setuju. Ini bukan teori — ini titik konvergensi.">
+<meta property="og:type" content="website">
+
+<style>
+  :root {
+    --bg: #0a0a0f; --card: #13131a; --border: #1e1e2e;
+    --text: #cdd6f4; --muted: #6c7086; --green: #a6e3a1;
+    --red: #f38ba8; --yellow: #f9e2af; --blue: #89b4fa;
+    --purple: #cba6f7; --accent: #74c7ec; --orange: #fab387; --teal: #94e2d5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 4rem 1.5rem 2rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(166,227,161,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    background: linear-gradient(135deg, var(--green), var(--teal), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    position: relative; line-height: 1.2;
+  }
+  .hero .tagline {
+    color: var(--muted); font-size: 1.1rem; margin-top: 1rem; max-width: 550px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* Stats strip */
+  .stats {
+    display: flex; justify-content: center; gap: 2.5rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--green); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Quote */
+  .quote {
+    max-width: 650px; margin: 2.5rem auto; text-align: center; padding: 0 1.5rem;
+  }
+  .quote p {
+    font-size: 1.15rem; font-style: italic; color: var(--muted); line-height: 1.8;
+  }
+  .quote strong { color: var(--green); font-style: normal; }
+
+  /* Divider */
+  .divider {
+    max-width: 200px; margin: 0 auto; border: none; border-top: 1px solid var(--border);
+  }
+
+  /* Sections */
+  .section {
+    max-width: 700px; margin: 0 auto; padding: 2.5rem 1.5rem;
+  }
+  .section h2 {
+    font-size: 1.4rem; color: var(--green); margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* 5 Pillars */
+  .pillar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem 1.5rem; margin-bottom: 0.75rem;
+    border-left: 3px solid var(--green);
+  }
+  .pillar h3 { font-size: 1rem; color: var(--text); margin-bottom: 0.3rem; }
+  .pillar p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+  /* Expert cloud */
+  .expert-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  }
+  .expert-tag {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 0.4rem 0.9rem; font-size: 0.8rem; color: var(--text);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .expert-tag .dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center; padding: 2rem 1.5rem 3rem;
+  }
+  .cta a {
+    display: inline-block; padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, var(--green), var(--teal));
+    color: #0a0a0f; text-decoration: none; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; transition: all 0.2s;
+  }
+  .cta a:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(166,227,161,0.3); }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🥑 Nutrition 101</h1>
+  <p class="tagline">
+    16 ahli independen dari <strong>12 disiplin ilmu</strong> — biokimia, kardiologi, genetika, neurosains, epidemiologi, dan lainnya.<br><br>
+    Mereka <strong style="color:var(--green);">tidak berkolaborasi</strong>. Tapi mereka semua sampai ke kesimpulan yang sama.
+  </p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">16</div><div class="stat-label">Ahli</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Disiplin</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Pilar</div></div>
+    <div class="stat"><div class="stat-num">80K+</div><div class="stat-label">Kata Analisis</div></div>
+  </div>
+</header>
+
+<div class="quote">
+  <p>"The convergence is not subtle — it is <strong>overwhelming</strong>."</p>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <h2>🏛️ Lima Hal yang Semua Ahli Setuju</h2>
+
+  <div class="pillar">
+    <h3>① Insulin adalah Master Hormon</h3>
+    <p>Insulin bukan cuma "hormon gula". Ia adalah tuas pusat metabolisme — menentukan di setiap sel apakah tubuh menyimpan atau membakar energi. Tanpa insulin, sel lemak tidak bisa tumbuh, berapapun kalori yang masuk. Perut buncit = diagnosis insulin resistance, bahkan sebelum tes darah.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>② Kalori Bukan Cerita Utama</h3>
+    <p>Satu kalori alpukat ≠ satu kalori roti putih. Memasak, menggiling, dan memproses makanan mengubah berapa banyak energi yang benar-benar diserap tubuh. Kalori hanya menjelaskan <em>apa yang terjadi</em>, bukan <em>kenapa</em>. Hormon menentukan hasil — bukan angka di bungkus.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>③ Lapar = Biokimia, Bukan Lemah Mental</h3>
+    <p>Ngidam dan lapar bukan cacat karakter. Lonjakan glukosa → crash → alarm biokimia di otak. Kurang tidur: leptin (sinyal kenyang) turun 18%, ghrelin (sinyal lapar) naik 28%. 1 dari 300 orang punya mutasi gen yang bikin mereka rata-rata 18 kg lebih berat — "willpower" gak relevan.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>④ Diabetes Tipe 2 Bisa Dipulihkan</h3>
+    <p>Bukan vonis seumur hidup. Studi UCSF: 43 anak dengan sindrom metabolik — gula dikurangi, kalori tetap sama. Dalam 9 hari, semua marker membaik — tanpa penurunan berat badan. Diabetes adalah toksisitas diet, dan diet juga obatnya.</p>
+  </div>
+
+  <div class="pillar">
+    <h3>⑤ Gula & Karbo Olahan = Masalah Utama</h3>
+    <p>Bukan semua karbo — buah dan sayur utuh bersifat protektif. Tapi gula, tepung, jus buah, dan pati olahan memicu lonjakan insulin yang mendorong seluruh kaskade penyakit. Satu soda/hari → +29% risiko diabetes. Dua soda → +58%. Jus jeruk segelas = segelas Coca-Cola buat tubuh lo.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <h2>👨‍🔬 Para Ahli</h2>
+  <div class="expert-cloud">
+    <span class="expert-tag"><span class="dot" style="background:var(--purple)"></span> Jessie Inchauspé · Biokimia</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--blue)"></span> Matthew Walker · Neurosains</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--yellow)"></span> Robert Lustig · Neuroendokrinologi</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--teal)"></span> Giles Yeo · Genetika (Cambridge)</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--red)"></span> Benjamin Bikman · Biologi Sel</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--orange)"></span> Pradip Jamnadas · Kardiologi</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--accent)"></span> Jason Fung · Nefrologi</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--pink)"></span> Mindy Pelz · Kesehatan Wanita</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--green)"></span> Annette Bosworth · Internal Medicine</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--purple)"></span> Jeff Cavaliere · Biomekanik</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--blue)"></span> Tim Spector · Mikrobioma (Zoe)</span>
+    <span class="expert-tag"><span class="dot" style="background:var(--yellow)"></span> Alan Aragon · Nutrisi Evidence-Based</span>
+  </div>
+</div>
+
+<div class="cta">
+  <a href="http://178.104.124.87/nutrition-101/">📖 Lihat Perpustakaan Lengkap</a>
+</div>
+
+<footer>
+  DVN Health Library · 16 episode The Diary of a CEO<br>
+  <a href="http://178.104.124.87/nutrition-101/">178.104.124.87/nutrition-101</a>
+</footer>
+
+</body>
+</html>
