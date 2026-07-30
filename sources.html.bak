@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16 Sumber — DVN Health Library</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --card: #13131a; --border: #1e1e2e;
+    --text: #cdd6f4; --muted: #6c7086; --green: #a6e3a1;
+    --red: #f38ba8; --yellow: #f9e2af; --blue: #89b4fa;
+    --purple: #cba6f7; --accent: #74c7ec; --orange: #fab387; --teal: #94e2d5; --pink: #f5c2e7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh;
+  }
+  nav {
+    display: flex; align-items: center; gap: 1.5rem; padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border); background: rgba(10,10,15,0.95);
+    position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+  }
+  nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--green); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  nav a:hover, nav a.active { color: var(--text); }
+
+  .container {
+    max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem 4rem;
+  }
+  .container h1 {
+    font-size: 2.2rem; margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--purple), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .container .subtitle { color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; }
+
+  /* Source card */
+  .source-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem; margin-bottom: 1rem; scroll-margin-top: 80px;
+    transition: all 0.2s ease;
+  }
+  .source-card:hover { border-color: var(--accent); }
+  .source-card .source-header {
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.75rem;
+  }
+  .source-card .source-num {
+    font-size: 0.7rem; font-weight: 700; color: var(--blue);
+    min-width: 60px; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .source-card h3 { font-size: 1.1rem; color: var(--text); }
+  .source-card .discipline {
+    display: inline-block; padding: 0.15rem 0.6rem; border-radius: 8px;
+    font-size: 0.7rem; font-weight: 600; background: #1a2030; color: var(--accent);
+    margin-left: 0.5rem;
+  }
+  .source-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .source-card .key-claims {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem;
+  }
+  .source-card .claim {
+    background: rgba(30,30,46,0.6); border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem; border-radius: 6px; font-size: 0.75rem; color: var(--muted);
+  }
+  .source-card .source-link {
+    display: inline-block; margin-top: 0.75rem; font-size: 0.78rem; color: var(--blue);
+    text-decoration: none;
+  }
+  .source-card .source-link:hover { text-decoration: underline; }
+
+  .multi-badge {
+    display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px;
+    font-size: 0.65rem; font-weight: 700; background: #2a102a; color: var(--purple);
+    margin-left: 0.4rem;
+  }
+
+  footer {
+    text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .container h1 { font-size: 1.8rem; }
+    nav { padding: 0.75rem 1rem; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🥑 Nutrition 101</span>
+  <a href="index.html">Home</a>
+  <a href="pillars.html">5 Pilar</a>
+  <a href="sources.html" class="active">16 Sumber</a>
+</nav>
+
+<div class="container">
+
+<h1>16 Sumber</h1>
+<p class="subtitle">Semua episode dari The Diary of a CEO — 12 disiplin ilmu, 80,000+ kata analisis</p>
+
+<!-- Source 1 -->
+<div class="source-card" id="s1">
+  <div class="source-header">
+    <span class="source-num">SOURCE #1</span>
+    <h3>Jessie Inchauspé <span class="discipline">🧪 Biokimia</span></h3>
+  </div>
+  <p>Biokimiawan Prancis, penulis <em>Glucose Revolution</em>. Menunjukkan bahwa sebagian besar gejala kesehatan modern — craving, fatigue, brain fog, acne, masalah hormonal, penuaan — adalah downstream dari disregulasi glukosa. Mengajukan 10 "hacks" praktis untuk meratakan kurva glukosa tanpa menghilangkan makanan favorit.</p>
+  <div class="key-claims">
+    <span class="claim">Food order: sayur → protein → karbo</span>
+    <span class="claim">Cuka sebelum makan ↓30% spike</span>
+    <span class="claim">Sarapan savory, bukan manis</span>
+    <span class="claim">Gerak 10 menit setelah makan</span>
+    <span class="claim">3 mekanisme kerusakan glukosa</span>
+    <span class="claim">Kalori ≠ dampak metabolik</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=N0JqoxVmwF0" target="_blank" class="source-link">🎥 The Diary of a CEO · E243</a>
+</div>
+
+<!-- Source 2 -->
+<div class="source-card" id="s2">
+  <div class="source-header">
+    <span class="source-num">SOURCE #2</span>
+    <h3>Matthew Walker <span class="discipline">😴 Neurosains</span></h3>
+  </div>
+  <p>Profesor neurosains di UC Berkeley, penulis <em>Why We Sleep</em>. Menjelaskan bagaimana kurang tidur secara langsung mengubah neurokimia: leptin turun 18%, ghrelin naik 28%, endocannabinoids naik 20%+ ("the munchies"). Prefrontal cortex — kontrol impuls — mati sebagian. Tidur bukan aksesori kesehatan; ia adalah prasyarat.</p>
+  <div class="key-claims">
+    <span class="claim">Tidur < 7 jam → +300-400 kal/hari</span>
+    <span class="claim">Sistem glymphatic = cuci otak saat tidur</span>
+    <span class="claim">Deep sleep vs REM: fungsi berbeda</span>
+    <span class="claim">Tidur mengatur glukosa darah</span>
+    <span class="claim">Sleep deprivation = pre-diabetic state</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=5MuIMqhT8DM" target="_blank" class="source-link">🎥 The Diary of a CEO · E244</a>
+</div>
+
+<!-- Source 3 -->
+<div class="source-card" id="s3">
+  <div class="source-header">
+    <span class="source-num">SOURCE #3</span>
+    <h3>Robert Lustig <span class="discipline">🍬 Neuroendokrinologi</span></h3>
+  </div>
+  <p>Profesor emeritus UCSF, neuroendokrinologis. Melacak toksisitas fruktosa ke level mitokondria: fruktosa menghambat 3 enzim mitokondria kritis (AMPK, ACADL, CPT1), secara harfiah mencegah sel membakar energi. Hati bisa memproses ~12g fruktosa/hari; rata-rata orang mengonsumsi ~50g. Studi UCSF: 43 anak dengan sindrom metabolik pulih dalam 9 hari — tanpa penurunan berat badan.</p>
+  <div class="key-claims">
+    <span class="claim">Fruktosa ≈ metabolisme alkohol</span>
+    <span class="claim">1 soda/hari → +29% risiko diabetes</span>
+    <span class="claim">Leptin resistance dari insulin tinggi</span>
+    <span class="claim">9 hari isocaloric reversal study</span>
+    <span class="claim">Sugar = chronic toxin at current doses</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=dBnniua6-oM" target="_blank" class="source-link">🎥 The Diary of a CEO · E261</a>
+</div>
+
+<!-- Source 4 -->
+<div class="source-card" id="s4">
+  <div class="source-header">
+    <span class="source-num">SOURCE #4</span>
+    <h3>Giles Yeo <span class="discipline">🧬 Genetika</span></h3>
+  </div>
+  <p>Profesor genetika di Cambridge. Membuktikan bahwa ketersediaan kalori dari makanan bervariasi drastis dari label: seledri mentah 6 kal, dimasak 31 kal. Jagung rebus vs tortilla. 100 kal protein label → hanya 70 yang diserap (30 untuk mencernanya). Mutasi MC4R: 1 dari 300 orang — rata-rata 18 kg lebih berat di usia 18. Genetika adalah beban, tapi lingkungan adalah pemicu.</p>
+  <div class="key-claims">
+    <span class="claim">Caloric availability ≠ label</span>
+    <span class="claim">Protein: 30% thermic effect</span>
+    <span class="claim">MC4R gene: 1/300 prevalence</span>
+    <span class="claim">Memasak mengubah kalori tersedia</span>
+    <span class="claim">Genetics loads the gun, environment pulls trigger</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=Gy_vcL1cpP8" target="_blank" class="source-link">🎥 The Diary of a CEO · E281</a>
+</div>
+
+<!-- Source 5 -->
+<div class="source-card" id="s5">
+  <div class="source-header">
+    <span class="source-num">SOURCE #5</span>
+    <h3>Benjamin Bikman <span class="discipline">🔬 Biologi Sel</span></h3>
+  </div>
+  <p>Profesor BYU, lab-nya menumbuhkan sel lemak di petri dish. Bukti eksperimental: sel lemak dalam larutan nutrisi melimpah tetap kecil — sampai insulin ditambahkan. 4 jam kemudian sel terlihat lebih gemuk. Insulin adalah <strong>perintah yang diperlukan</strong>. Type 1 diabetic yang berhenti insulin: 10.000 kal/hari, tidak bisa gemuk ("diabulimia").</p>
+  <div class="key-claims">
+    <span class="claim">Fat cell petri dish experiment</span>
+    <span class="claim">Type 1 diabetes proof: insulin = storage command</span>
+    <span class="claim">Insulin mengontrol lemak, keton, amino acid, lactate</span>
+    <span class="claim">Insulin resistance is reversible</span>
+    <span class="claim">"The one metabolic hormone to rule them all"</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=0IyXut6e4G4" target="_blank" class="source-link">🎥 The Diary of a CEO · E304</a>
+</div>
+
+<!-- Source 6 -->
+<div class="source-card" id="s6">
+  <div class="source-header">
+    <span class="source-num">SOURCE #6</span>
+    <h3>Benjamin Bikman (2026 Protocol) <span class="discipline">🔬 Biologi Sel</span> <span class="multi-badge">RETURN</span></h3>
+  </div>
+  <p>Bikman kembali dengan protokol kesehatan 2026. Membahas thermic effect of food: dua makanan isocaloric, protein sama, satu low-carb/high-fat, satu high-carb/low-fat. Low-carb group: metabolic rate signifikan lebih tinggi selama berjam-jam karena insulin rendah tidak memperlambat metabolisme. Mengutip riset David Ludwig (Harvard): insulin-spiking meal → total energy availability turun drastis.</p>
+  <div class="key-claims">
+    <span class="claim">Thermic effect: low-carb > high-carb</span>
+    <span class="claim">Insulin memperlambat metabolisme</span>
+    <span class="claim">Ludwig: obese AND starving at cellular level</span>
+    <span class="claim">Ketone metabolism pathways</span>
+    <span class="claim">2026 practical health protocol</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=z3P92AsPuGM" target="_blank" class="source-link">🎥 The Diary of a CEO · E380</a>
+</div>
+
+<!-- Source 7 -->
+<div class="source-card" id="s7">
+  <div class="source-header">
+    <span class="source-num">SOURCE #7</span>
+    <h3>Pradip Jamnadas <span class="discipline">🫀 Kardiologi</span></h3>
+  </div>
+  <p>Kardiolog intervensional, 250.000+ pasien. Pasien serangan jantung termuda: 28 tahun — glukosa normal, HbA1c normal, tapi insulin sudah tinggi ~10 tahun. Perut buncit adalah diagnosis: insulin resistance sebelum tes apapun. Ayahnya sendiri: divonis beberapa tahun, intervensi metabolik → hidup 30 tahun lagi, 6 world tour, meninggal di 89 karena infeksi usus — bukan jantung.</p>
+  <div class="key-claims">
+    <span class="claim">Standard blood panel misses insulin resistance</span>
+    <span class="claim">Belly fat = visible diagnosis</span>
+    <span class="claim">White bread ≈ 10 tsp sugar/slice</span>
+    <span class="claim">Resistant starch trick (cooled rice)</span>
+    <span class="claim">AGEs from burnt food → inflammation</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=K-T2bgzRtc4" target="_blank" class="source-link">🎥 The Diary of a CEO · E358</a>
+</div>
+
+<!-- Source 8 -->
+<div class="source-card" id="s8">
+  <div class="source-header">
+    <span class="source-num">SOURCE #8</span>
+    <h3>Jason Fung <span class="discipline">🩺 Nefrologi</span></h3>
+  </div>
+  <p>Nefrolog (spesialis ginjal), merawat gagal ginjal tahap akhir dari diabetes. Membalik framing obesitas: "Alcoholism bukan disebabkan alcohol in minus alcohol out." Semua sistem kenyang alami tubuh — stretch receptors, Peptide YY, Cholecystokinin — dikalahkan oleh processed food. 1.000 kal soda = nol kenyang. 1.000 kal steak = kenyang total. Puasa menurunkan insulin secara langsung — tidak bisa ditiru obat.</p>
+  <div class="key-claims">
+    <span class="claim">Obesity = hormonal, not caloric</span>
+    <span class="claim">5 satiety systems defeated by processed food</span>
+    <span class="claim">Fasting: direct insulin reduction</span>
+    <span class="claim">50% drug-free T2D remission (Unwin data)</span>
+    <span class="claim">"If I gave you insulin, you'd gain weight"</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=tIuj-oMNFTk" target="_blank" class="source-link">🎥 The Diary of a CEO · E332</a>
+</div>
+
+<!-- Source 9 -->
+<div class="source-card" id="s9">
+  <div class="source-header">
+    <span class="source-num">SOURCE #9</span>
+    <h3>Mindy Pelz <span class="discipline">♀️ Kesehatan Wanita</span></h3>
+  </div>
+  <p>Chiropractor & ahli puasa, fokus pada protokol puasa yang berbeda untuk pria dan wanita. Wanita memiliki siklus hormonal 28-hari yang membuat puasa intermiten standar (yang diteliti pada pria) bisa kontraproduktif pada fase tertentu. Menstrual cycle harus diperhitungkan dalam timing dan durasi puasa.</p>
+  <div class="key-claims">
+    <span class="claim">Fasting protocols harus disesuaikan siklus</span>
+    <span class="claim">Week 3-4: tidak puasa panjang</span>
+    <span class="claim">Week 1-2: safe untuk extended fast</span>
+    <span class="claim">Estrogen & progesterone impact on metabolism</span>
+    <span class="claim">Kebanyakan riset puasa pada pria</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=HkQx3eLX1Iw" target="_blank" class="source-link">🎥 The Diary of a CEO · E349</a>
+</div>
+
+<!-- Source 10 -->
+<div class="source-card" id="s10">
+  <div class="source-header">
+    <span class="source-num">SOURCE #10</span>
+    <h3>Mindy Pelz (Return) <span class="discipline">♀️ Kesehatan Wanita</span> <span class="multi-badge">RETURN</span></h3>
+  </div>
+  <p>Kembali membahas Ozempic, "cancer foods", dan fasting. Mengkritik GLP-1 agonists (Ozempic/Wegovy) sebagai solusi jangka pendek yang tidak memperbaiki akar metabolik. Membahas makanan yang secara spesifik berkontribusi pada kanker dan bagaimana puasa serta diet ketogenik bisa menjadi terapi adjuvan.</p>
+  <div class="key-claims">
+    <span class="claim">GLP-1 agonists ≠ metabolic fix</span>
+    <span class="claim">Cancer-linked foods identified</span>
+    <span class="claim">Fasting as cancer therapy adjuvant</span>
+    <span class="claim">Ketogenic diet clinical applications</span>
+    <span class="claim">Women's hormonal nuance revisited</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=JmFBeiu5Atk" target="_blank" class="source-link">🎥 The Diary of a CEO · E422</a>
+</div>
+
+<!-- Source 11 -->
+<div class="source-card" id="s11">
+  <div class="source-header">
+    <span class="source-num">SOURCE #11</span>
+    <h3>Annette Bosworth <span class="discipline">🧠 Internal Medicine</span></h3>
+  </div>
+  <p>Dokter penyakit dalam, dikenal sebagai "Dr. Boz." Menggunakan diet ketogenik dan puasa secara klinis untuk membalikkan kondisi kronis pada pasiennya. Menekankan bahwa otak memiliki preferensi bahan bakar: bisa berjalan pada glukosa atau keton, tapi keton adalah bahan bakar "premium" — lebih bersih, lebih sedikit inflamasi, neuroprotektif.</p>
+  <div class="key-claims">
+    <span class="claim">Ketones = "premium fuel" for brain</span>
+    <span class="claim">Clinical reversal of chronic conditions</span>
+    <span class="claim">Insulin testing over glucose testing</span>
+    <span class="claim">Ketogenic therapy protocols</span>
+    <span class="claim">Practical fasting implementation</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=YJ1FwUqQLdM" target="_blank" class="source-link">🎥 The Diary of a CEO · E367</a>
+</div>
+
+<!-- Source 12 -->
+<div class="source-card" id="s12">
+  <div class="source-header">
+    <span class="source-num">SOURCE #12</span>
+    <h3>Jeff Cavaliere <span class="discipline">💪 Biomekanik</span></h3>
+  </div>
+  <p>Physical therapist, pendiri Athlean-X. Membawa perspektif biomekanik: bagaimana tubuh bergerak menentukan apakah olahraga membangun atau menghancurkan. Menekankan form over weight, progressive overload, dan pentingnya memperkuat rotator cuff, glute medius, dan otot-otot kecil yang diabaikan. Latihan bukan hanya estetika — ia adalah sinyal metabolik.</p>
+  <div class="key-claims">
+    <span class="claim">Form > weight always</span>
+    <span class="claim">Rotator cuff & glute medius = critical</span>
+    <span class="claim">Progressive overload principles</span>
+    <span class="claim">Exercise as metabolic signal</span>
+    <span class="claim">Injury prevention framework</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=cR9hFpOX0WQ" target="_blank" class="source-link">🎥 The Diary of a CEO · E375</a>
+</div>
+
+<!-- Source 13 -->
+<div class="source-card" id="s13">
+  <div class="source-header">
+    <span class="source-num">SOURCE #13</span>
+    <h3>Tim Spector <span class="discipline">🦠 Mikrobioma</span></h3>
+  </div>
+  <p>Profesor epidemiologi genetik di King's College London, pendiri Zoe. Ribuan studi kembar menunjukkan respons makanan bersifat individual — diprediksi oleh microbiome, bukan kalori. Suku Hadza (Tanzania): 2x diversitas gut microbiome kita. Kita sudah membunuh setengah spesies bakteri menguntungkan. Ultra-processed food merusak gut-brain axis.</p>
+  <div class="key-claims">
+    <span class="claim">Food response = highly individual</span>
+    <span class="claim">Hadza: 2x gut diversity</span>
+    <span class="claim">Twin studies: microbiome > genetics</span>
+    <span class="claim">30+ plants/week for diversity</span>
+    <span class="claim">"Calorie counting is complete nonsense"</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=RadoFJQyHfQ" target="_blank" class="source-link">🎥 The Diary of a CEO · E316</a>
+</div>
+
+<!-- Source 14 -->
+<div class="source-card" id="s14">
+  <div class="source-header">
+    <span class="source-num">SOURCE #14</span>
+    <h3>Jessie Inchauspé (Return) <span class="discipline">🧪 Biokimia</span> <span class="multi-badge">RETURN</span></h3>
+  </div>
+  <p>Kembali dengan update Glucose Revolution. Memperdalam kimia: sukrosa = glukosa + fruktosa. Pati (roti, pasta, nasi, kentang) adalah rantai glukosa — tidak terasa manis tapi metabolically identik dengan gula. Menghubungkan glucose spike → crash → craving cycle sebagai lingkaran setan biokimia yang dikira orang sebagai "kurang disiplin."</p>
+  <div class="key-claims">
+    <span class="claim">Starch = glucose chains, not sweet but same</span>
+    <span class="claim">Spike → crash → craving cycle</span>
+    <span class="claim">Glucose as addiction pathway</span>
+    <span class="claim">Practical habit stacking</span>
+    <span class="claim">Updated glucose hacks</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=5yY1VnXowDU" target="_blank" class="source-link">🎥 The Diary of a CEO · E389</a>
+</div>
+
+<!-- Source 15 -->
+<div class="source-card" id="s15">
+  <div class="source-header">
+    <span class="source-num">SOURCE #15</span>
+    <h3>Jessie Inchauspé (Pregnancy) <span class="discipline">🧪 Biokimia</span> <span class="multi-badge">RETURN</span></h3>
+  </div>
+  <p>Episode ketiga, fokus pada kehamilan dan epigenetik. Menunjukkan bagaimana glukosa darah ibu selama kehamilan secara langsung memprogram metabolisme bayi — epigenetic switch yang diwariskan. "Jus jeruk = Coca-Cola: 25 gram gula, tubuh tidak membedakan." Makanan ibu adalah lingkungan pertama bayi.</p>
+  <div class="key-claims">
+    <span class="claim">Maternal glucose → fetal epigenetic programming</span>
+    <span class="claim">Orange juice = Coke (25g sugar)</span>
+    <span class="claim">In-utero metabolic environment</span>
+    <span class="claim">Intergenerational metabolic health</span>
+    <span class="claim">Practical pregnancy nutrition</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=PYB3cQ2MqQU" target="_blank" class="source-link">🎥 The Diary of a CEO · E410</a>
+</div>
+
+<!-- Source 16 -->
+<div class="source-card" id="s16">
+  <div class="source-header">
+    <span class="source-num">SOURCE #16</span>
+    <h3>Alan Aragon <span class="discipline">📊 Nutrisi</span></h3>
+  </div>
+  <p>Peneliti nutrisi evidence-based, dikenal sebagai "the nutrition researcher's researcher." Membawa suara moderat dan berbasis data ke perdebatan nutrisi. Meta-analisis sebagai alat utama. Menekankan bahwa konteks — tujuan individu, level aktivitas, preferensi — menentukan strategi optimal, bukan dogmatisme diet.</p>
+  <div class="key-claims">
+    <span class="claim">Evidence-based over dogmatic</span>
+    <span class="claim">Meta-analysis as primary tool</span>
+    <span class="claim">Context determines optimal strategy</span>
+    <span class="claim">Protein timing & quantity research</span>
+    <span class="claim">Flexible dieting framework</span>
+  </div>
+  <a href="https://www.youtube.com/watch?v=GLk2gVJaibQ" target="_blank" class="source-link">🎥 The Diary of a CEO · E430</a>
+</div>
+
+</div>
+
+<footer>
+  📚 16 sumber dari <strong>The Diary of a CEO</strong> — dianalisis dan disintesis oleh DVN Health Library<br>
+</footer>
+
+</body>
+</html>

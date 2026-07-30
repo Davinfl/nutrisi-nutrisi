@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition 101 — DVN Health Library</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --border: #1e1e2e;
+    --text: #cdd6f4;
+    --muted: #6c7086;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --blue: #89b4fa;
+    --purple: #cba6f7;
+    --accent: #74c7ec;
+    --orange: #fab387;
+    --teal: #94e2d5;
+    --pink: #f5c2e7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ====== NAV ====== */
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,15,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--green);
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--text); }
+  nav a.home-link { margin-left: auto; color: var(--blue); font-size: 0.85rem; }
+
+  /* ====== HERO ====== */
+  .hero {
+    text-align: center;
+    padding: 5rem 1.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(166,227,161,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--green), var(--teal), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+  .hero .subtitle {
+    color: var(--muted);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    max-width: 600px;
+    margin-left: auto; margin-right: auto;
+  }
+  .hero .stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero .stat {
+    text-align: center;
+  }
+  .hero .stat-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .hero .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ====== INTRO ====== */
+  .intro {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+  .intro p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .intro strong { color: var(--text); }
+
+  /* ====== SECTION HEADERS ====== */
+  .section-header {
+    max-width: 900px;
+    margin: 3rem auto 1.5rem;
+    padding: 0 1.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-header h2 .emoji { font-size: 1.8rem; }
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+  }
+
+  /* ====== PILLAR CARDS ====== */
+  .pillars-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+  }
+  .pillar-card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 24px rgba(166,227,161,0.06);
+  }
+  .pillar-card .pillar-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .pillar-card h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .pillar-card p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .pillar-card .agreement {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    background: #102a18;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  /* ====== EXPERT GRID ====== */
+  .expert-grid {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .expert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .expert-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 16px rgba(116,199,236,0.06);
+  }
+  .expert-card .expert-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .expert-card .expert-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .expert-card .expert-discipline {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .expert-card .expert-source {
+    font-size: 0.7rem;
+    color: var(--blue);
+    margin-top: 0.15rem;
+  }
+
+  /* ====== CTA ====== */
+  .cta-section {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, var(--green), var(--teal));
+    color: #0a0a0f;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(166,227,161,0.3);
+  }
+
+  /* ====== HUB NAV ====== */
+  .hub-links {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.75rem;
+  }
+  .hub-link {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .hub-link:hover {
+    border-color: var(--purple);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 16px rgba(203,166,247,0.06);
+  }
+  .hub-link h4 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .hub-link p { color: var(--muted); font-size: 0.82rem; }
+  .hub-link .hub-icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+
+  /* ====== FOOTER ====== */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero .stats { gap: 1.5rem; }
+    .hero .stat-num { font-size: 1.6rem; }
+    nav { padding: 0.75rem 1rem; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🥑 Nutrition 101</span>
+  <a href="index.html" class="active">Home</a>
+  <a href="pillars.html">5 Pilar</a>
+  <a href="sources.html">16 Sumber</a>
+</nav>
+
+<header class="hero">
+  <h1>DVN Health Library</h1>
+  <p class="subtitle">16 ahli independen. 12 disiplin ilmu. 5 prinsip yang semuanya setuju.</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Ahli</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Disiplin Ilmu</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Pilar Utama</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">80K+</div>
+      <div class="stat-label">Kata</div>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <p>
+    Para ahli ini <strong>tidak berkolaborasi</strong>. Mereka tidak mengoordinasikan pesan mereka.
+    Mereka sampai pada kesimpulan melalui karir, riset, dan praktik klinis yang berbeda —
+    beberapa mencakup lebih dari <strong>35 tahun dan 250.000 pasien</strong>.
+  </p>
+  <p style="margin-top:1rem;">
+    Tapi ketika klaim mereka dirujuk-silang, <strong style="color:var(--green);">lima prinsip</strong>
+    muncul dengan kesepakatan yang hampir bulat. Ini bukan teori. Ini adalah titik di mana 16 jalur
+    bukti independen bertemu pada kebenaran yang sama.
+  </p>
+</section>
+
+<div class="section-header">
+  <h2><span class="emoji">🏛️</span> Lima Pilar</h2>
+  <p>Titik konvergensi 16 ahli independen — diurutkan dari confidence tertinggi</p>
+</div>
+
+<div class="pillars-grid">
+  <div class="pillar-card">
+    <div class="pillar-num">Pilar 1 / Confidence: MAXIMUM</div>
+    <h3>Insulin adalah Master Hormon</h3>
+    <p>Setiap ahli — biokimiawan, kardiolog, nefrolog, genetikawan — bertemu pada satu hormon sebagai tuas utama kesehatan metabolik. Insulin bukan hanya berkorelasi dengan penyimpanan lemak; ia adalah <strong>perintah yang diperlukan</strong>. Tanpanya, sel lemak tidak bisa tumbuh, terlepas dari berapa banyak kalori yang tersedia.</p>
+    <span class="agreement">16/16 ahli setuju</span>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-num">Pilar 2 / Confidence: MAXIMUM</div>
+    <h3>Kalori adalah Metrik yang Rusak</h3>
+    <p>Kalori dari alpukat ≠ kalori dari roti putih. Ketersediaan kalori bervariasi drastis dari apa yang tertulis di label. Memasak, menggiling, dan memproses makanan mengubah berapa banyak energi yang benar-benar diekstrak tubuh. Model kalori mengabaikan hormon sepenuhnya.</p>
+    <span class="agreement">16/16 ahli setuju</span>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-num">Pilar 3 / Confidence: MAXIMUM</div>
+    <h3>Rasa Lapar adalah Biokimia, Bukan Kemauan</h3>
+    <p>Lapar dan ngidam bukanlah cacat karakter. Mereka adalah keadaan biokimia. Lonjakan glukosa → crash → alarm biokimia di otak. Kurang tidur saja mengurangi leptin 18% dan meningkatkan ghrelin 28%. Gen MC4R yang rusak? Rata-rata 18 kg lebih berat pada usia 18 tahun.</p>
+    <span class="agreement">16/16 ahli setuju</span>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-num">Pilar 4 / Confidence: MAXIMUM</div>
+    <h3>Diabetes Tipe 2 Bisa Dipulihkan</h3>
+    <p>Diabetes tipe 2 bukan penyakit kronis-progresif. Ini adalah toksisitas diet, dan bisa dipulihkan. Studi UCSF: 43 anak dengan sindrom metabolik — gula diturunkan, kalori tetap sama. Dalam 9 hari, semua marker metabolik membaik. Tanpa penurunan berat badan.</p>
+    <span class="agreement">15/16 ahli setuju</span>
+  </div>
+
+  <div class="pillar-card">
+    <div class="pillar-num">Pilar 5 / Confidence: HIGH</div>
+    <h3>Tidur, Puasa & Mikrobioma: Tiga Pengganda</h3>
+    <p>Tidur mengatur glukosa darah. Puasa menurunkan insulin dan mengaktifkan autophagy. Mikrobioma memproses makanan yang tidak bisa dicerna tubuh. Ketiganya bukan aksesori kesehatan — mereka adalah prasyarat. Tanpa ketiganya, intervensi diet apapun akan tumpul efektivitasnya.</p>
+    <span class="agreement">13/16 ahli setuju</span>
+  </div>
+</div>
+
+<div class="cta-section" style="padding-top: 2rem;">
+  <a href="pillars.html" class="cta-btn">📖 Baca Essay Lengkap 5 Pilar</a>
+</div>
+
+<div class="section-header">
+  <h2><span class="emoji">👨‍🔬</span> 16 Ahli</h2>
+  <p>Dari biokimia hingga epidemiologi — klik untuk detail setiap sumber</p>
+</div>
+
+<div class="expert-grid">
+  <a href="sources.html#s1" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#2a1a30;">🧪</div>
+    <div>
+      <div class="expert-name">Jessie Inchauspé</div>
+      <div class="expert-discipline">Biokimia (Glucose Goddess)</div>
+      <div class="expert-source">3 episode · The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s2" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#1a2a30;">😴</div>
+    <div>
+      <div class="expert-name">Matthew Walker</div>
+      <div class="expert-discipline">Neurosains Tidur</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s3" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#2a2010;">🍬</div>
+    <div>
+      <div class="expert-name">Robert Lustig</div>
+      <div class="expert-discipline">Neuroendokrinologi (UCSF)</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s4" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#1a2a20;">🧬</div>
+    <div>
+      <div class="expert-name">Giles Yeo</div>
+      <div class="expert-discipline">Genetika Obesitas (Cambridge)</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s5" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#2a1a1a;">🔬</div>
+    <div>
+      <div class="expert-name">Benjamin Bikman</div>
+      <div class="expert-discipline">Biologi Sel / Resistensi Insulin</div>
+      <div class="expert-source">2 episode · The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s6" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#301a1a;">🫀</div>
+    <div>
+      <div class="expert-name">Pradip Jamnadas</div>
+      <div class="expert-discipline">Kardiologi Intervensional</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s7" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#1a2a30;">🩺</div>
+    <div>
+      <div class="expert-name">Jason Fung</div>
+      <div class="expert-discipline">Nefrologi / Puasa</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s8" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#2a102a;">♀️</div>
+    <div>
+      <div class="expert-name">Mindy Pelz</div>
+      <div class="expert-discipline">Puasa & Kesehatan Wanita</div>
+      <div class="expert-source">2 episode · The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s9" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#1a1a2a;">🧠</div>
+    <div>
+      <div class="expert-name">Annette Bosworth</div>
+      <div class="expert-discipline">Internal Medicine (Dr. Boz)</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s10" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#2a1a10;">💪</div>
+    <div>
+      <div class="expert-name">Jeff Cavaliere</div>
+      <div class="expert-discipline">Biomekanik (Athlean-X)</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s11" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#102a20;">🦠</div>
+    <div>
+      <div class="expert-name">Tim Spector</div>
+      <div class="expert-discipline">Epidemiologi / Mikrobioma (Zoe)</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+
+  <a href="sources.html#s12" style="text-decoration:none;color:inherit;">
+  <div class="expert-card">
+    <div class="expert-avatar" style="background:#201a2a;">📊</div>
+    <div>
+      <div class="expert-name">Alan Aragon</div>
+      <div class="expert-discipline">Ilmu Nutrisi / Evidence-Based</div>
+      <div class="expert-source">The Diary of a CEO</div>
+    </div>
+  </div>
+  </a>
+</div>
+
+<!-- HUB NAV -->
+<div class="section-header">
+  <h2><span class="emoji">📚</span> Perpustakaan</h2>
+  <p>Jelajahi konten berdasarkan format</p>
+</div>
+
+<div class="hub-links">
+  <a href="pillars.html" class="hub-link">
+    <span class="hub-icon">📖</span>
+    <h4>Essay 5 Pilar</h4>
+    <p>~18,500 kata. Sintesis lengkap temuan confidence tertinggi dari 16 ahli, dengan mekanisme biokimia detail.</p>
+  </a>
+  <a href="sources.html" class="hub-link">
+    <span class="hub-icon">🎙️</span>
+    <h4>Direktori Sumber</h4>
+    <p>16 ahli dengan ringkasan, klaim utama, dan link ke sumber asli. Dari Glucose Goddess sampai Alan Aragon.</p>
+  </a>
+  <a href="sources.html#map" class="hub-link">
+    <span class="hub-icon">🗺️</span>
+    <h4>Confidence Map</h4>
+    <p>Peta sinyal 5-tier (MAXIMUM → EMERGING) + area ketidaksepakatan di antara para ahli.</p>
+  </a>
+</div>
+
+<footer>
+  📚 16 sumber dari <strong>The Diary of a CEO</strong> — dianalisis dan disintesis oleh DVN Health Library<br>
+</footer>
+
+</body>
+</html>
